@@ -1,41 +1,14 @@
 import { BlurView } from "expo-blur";
-import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Tabs } from "expo-router";
-import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, View, useColorScheme } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
 
-function NativeTabLayout() {
-  return (
-    <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <Icon sf={{ default: "house", selected: "house.fill" }} />
-        <Label>البيت</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="articles">
-        <Icon sf={{ default: "book", selected: "book.fill" }} />
-        <Label>المقالات</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="audio">
-        <Icon sf={{ default: "headphones", selected: "headphones" }} />
-        <Label>الصوتيات</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="more">
-        <Icon sf={{ default: "square.grid.2x2", selected: "square.grid.2x2.fill" }} />
-        <Label>المزيد</Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
-  );
-}
-
-function ClassicTabLayout() {
+export default function TabLayout() {
   const colors = useColors();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
   const isIOS = Platform.OS === "ios";
   const isWeb = Platform.OS === "web";
 
@@ -60,14 +33,14 @@ function ClassicTabLayout() {
               tint="dark"
               style={StyleSheet.absoluteFill}
             />
-          ) : isWeb ? (
+          ) : (
             <View
               style={[
                 StyleSheet.absoluteFill,
                 { backgroundColor: colors.deepCard },
               ]}
             />
-          ) : null,
+          ),
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: "600",
@@ -116,7 +89,11 @@ function ClassicTabLayout() {
           title: "المزيد",
           tabBarIcon: ({ color }) =>
             isIOS ? (
-              <SymbolView name="square.grid.2x2.fill" tintColor={color} size={24} />
+              <SymbolView
+                name="square.grid.2x2.fill"
+                tintColor={color}
+                size={24}
+              />
             ) : (
               <Feather name="grid" size={22} color={color} />
             ),
@@ -124,11 +101,4 @@ function ClassicTabLayout() {
       />
     </Tabs>
   );
-}
-
-export default function TabLayout() {
-  if (isLiquidGlassAvailable()) {
-    return <NativeTabLayout />;
-  }
-  return <ClassicTabLayout />;
 }
