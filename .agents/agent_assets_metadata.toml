@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "KNx9QP3v5vf8fH7-GsUdH"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "islamic app icon"
+
+[[generated]]
+id = "SWXcuRLeF7EoklA7VKcvP"
+uri = "file://artifacts/mobile/assets/images/splash.png"
+type = "image"
+title = "islamic splash background"
+
+[[generated]]
+id = "vXbL6qnJsX2wxXznwhXg4"
+uri = "file://artifacts/mobile/assets/images/articles_banner.png"
+type = "image"
+title = "islamic articles banner"
+
+[[generated]]
+id = "Knz2YCxA3YTaeBqze_9xa"
+uri = "file://artifacts/mobile/assets/images/audio_banner.png"
+type = "image"
+title = "quran audio banner"
